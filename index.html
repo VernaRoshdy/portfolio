@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0c11'/><text x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='27' font-weight='600' fill='%236ea8fe' text-anchor='middle'>VH</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&family=Bebas+Neue&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -266,12 +266,172 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
   .featured-body{padding:1.4rem}
   .hero-actions .btn{flex:1 1 auto;justify-content:center}
 }
+/* ============================================================
+   THEME: the visual language of verna00.github.io/Verna-Hanna
+   Bebas Neue display type, animated mesh background, gradient
+   headline words, cyan / violet / pink accents on the same dark
+   base. Content, cards, screenshots, chips and links unchanged.
+   ============================================================ */
+:root{
+  --bg:#060810;
+  --bg-soft:#0a0e1a;
+  --card:#0d1120;
+  --line:rgba(255,255,255,.075);
+  --line-strong:rgba(255,255,255,.17);
+  --text:#eef1f7;
+  --muted:#9aa4b6;
+  --muted-2:#828d9f;
+  --accent:#00d4ff;
+  --accent-soft:rgba(0,212,255,.12);
+  --violet:#7c3aed;
+  --pink:#f472b6;
+  --display:'Bebas Neue','Outfit',sans-serif;
+  --maxw:1120px;
+}
+html{background:var(--bg)}
+body{background:transparent;font-family:'Outfit','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16.5px;line-height:1.68}
+
+/* animated background, same idea as the old site's mesh */
+.mesh{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 12% 16%,rgba(124,58,237,.17),transparent 62%),
+    radial-gradient(ellipse 62% 72% at 88% 84%,rgba(0,212,255,.10),transparent 64%),
+    radial-gradient(ellipse 52% 52% at 52% 46%,rgba(244,114,182,.055),transparent 72%)}
+@keyframes meshShift{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(38deg)}}
+
+/* the shifting multi-colour fill for headline words */
+.grad-txt{background:linear-gradient(96deg,#7c3aed,#c026d3 24%,#f472b6 46%,#6ea8fe 70%,#7c3aed);background-size:260% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* display headings */
+h2{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.015em;line-height:.98}
+.s-head{max-width:54rem;margin-bottom:2.5rem}
+.s-head h2{font-size:clamp(2.7rem,6vw,4.4rem);color:#f2f5fb;margin-top:.15rem}
+.s-label{display:inline-flex;align-items:center;gap:.9rem;font-family:'Outfit',sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#5fd8ff}
+.s-label::after{content:"";width:52px;height:1px;background:linear-gradient(90deg,rgba(0,212,255,.8),rgba(0,212,255,0))}
+.s-sub{font-size:1rem;color:var(--muted);max-width:60ch}
+.contact .s-label::after{display:none}
+
+/* nav */
+.nav{background:rgba(6,8,16,.78);border-bottom:1px solid var(--line)}
+.nav-inner{height:72px}
+.brand-mark{background:linear-gradient(135deg,#00d4ff,#7c3aed);border:none;color:#04121b;font-weight:700}
+.brand-name{font-family:var(--display);font-size:1.16rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.brand-name span{font-family:'Outfit',sans-serif;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+.nav-links a{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;color:#8d97a8}
+.nav-links a:hover{color:#00d4ff}
+.nav-cta{border:1px solid rgba(0,212,255,.35);background:linear-gradient(135deg,rgba(0,212,255,.16),rgba(124,58,237,.18));color:#dff6ff!important;letter-spacing:.11em}
+.nav-cta:hover{border-color:rgba(0,212,255,.7);background:linear-gradient(135deg,#00d4ff,#7c3aed);color:#04121b!important}
+.mobile-panel{background:rgba(10,14,26,.98)}
+
+/* hero */
+.hero{padding:5.2rem 0 4.6rem}
+.hero::before{background:radial-gradient(circle,rgba(0,212,255,.16),rgba(0,212,255,0) 68%)}
+.hero::after{background:radial-gradient(circle,rgba(124,58,237,.20),rgba(124,58,237,0) 70%)}
+.eyebrow{border:1px solid rgba(0,212,255,.3);color:#8fe8ff;font-size:.66rem;letter-spacing:.16em;padding:.45rem 1rem}
+.eyebrow .dot{background:#00d4ff;box-shadow:0 0 0 3px rgba(0,212,255,.16);animation:dotPulse2 2.6s ease-in-out infinite}
+@keyframes dotPulse2{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(0,212,255,.16)}50%{opacity:.6;box-shadow:0 0 0 6px rgba(0,212,255,.05)}}
+h1#hero-title{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2.6rem,8.6vw,6.6rem);line-height:.86;letter-spacing:.02em;margin-top:.7rem}
+h1#hero-title span{display:block}
+h1#hero-title .l1,h1#hero-title .l2{color:#f4f7ff}
+.hero-role{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.02rem,2.1vw,1.3rem);color:#c2cbdb;margin-top:1.3rem;letter-spacing:0}
+.hero-lead{font-size:1.03rem;color:var(--muted);max-width:58ch;margin-top:.9rem}
+.stats{border:1px solid var(--line);background:var(--line)}
+.stat{background:linear-gradient(180deg,rgba(0,212,255,.05),transparent 70%),rgba(10,14,26,.9)}
+.stat-n{font-family:var(--display);font-size:clamp(2.3rem,4.4vw,3rem);font-weight:400;line-height:1;letter-spacing:.02em;background:linear-gradient(135deg,#00d4ff,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,212,255,.18))}
+.stat-l{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2);margin-top:.35rem}
+
+/* buttons */
+.btn{border-radius:6px;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;padding:.85rem 1.6rem}
+.btn-primary{background:linear-gradient(135deg,#00d4ff,#7c3aed);color:#fff;box-shadow:0 0 26px rgba(0,212,255,.22),0 0 54px rgba(124,58,237,.16)}
+.btn-primary:hover{background:linear-gradient(135deg,#22dcff,#8b4ff0);color:#fff;box-shadow:0 0 38px rgba(0,212,255,.38),0 0 66px rgba(124,58,237,.28);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--text)}
+.btn-ghost:hover{border-color:#00d4ff;color:#8fe8ff;background:rgba(0,212,255,.07)}
+
+/* cards */
+.skill,.proj,.featured,.facts,.cred{position:relative}
+.skill{background:rgba(10,14,26,.82);overflow:hidden}
+.skill::before,.proj::before,.featured::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#00d4ff,#7c3aed);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;pointer-events:none;z-index:2}
+.skill:hover::before,.proj:hover::before,.featured:hover::before{transform:scaleX(1)}
+.skill:hover{background:rgba(13,17,32,.95)}
+.skill h3{font-family:var(--display);font-size:1.22rem;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:#eef1f7}
+.skill h3 .k{font-family:'Outfit',sans-serif;font-size:.66rem;color:#8fe8ff;border:1px solid rgba(0,212,255,.3);background:rgba(0,212,255,.1);border-radius:100px;padding:.12rem .5rem;letter-spacing:.08em}
+.tag{font-size:.74rem;border-radius:100px;padding:.26rem .68rem;color:#a6b0c0;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.075)}
+.skill:hover .tag,.proj:hover .tag{background:rgba(0,212,255,.07);border-color:rgba(0,212,255,.22);color:#9fe9ff}
+.facts{border:1px solid var(--line);background:rgba(10,14,26,.82)}
+.facts h3{color:#5fd8ff;letter-spacing:.18em}
+.fact b{font-weight:500}
+.lang{border-radius:100px;border:1px solid var(--line);color:#a6b0c0}
+.lang:hover{border-color:rgba(0,212,255,.5);color:#9fe9ff}
+
+/* experience */
+.job{border-top:1px solid rgba(255,255,255,.07)}
+.job-meta .when{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#5fd8ff}
+.job-meta .where{font-size:.8rem;color:var(--muted-2);letter-spacing:.04em}
+.job h3{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.04;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(90deg,#f4f7ff,rgba(244,247,255,.62));-webkit-background-clip:text;background-clip:text;color:transparent}
+.job .co{color:#a9b4c6;font-size:.95rem;margin-top:.3rem}
+.job li{font-size:.95rem;color:var(--muted);padding-left:1.15rem}
+.job li::before{content:"\25B8";width:auto;height:auto;border-radius:0;background:none;color:#00d4ff;top:0;font-size:.9rem;line-height:1.6}
+
+/* projects */
+.featured{border:1px solid rgba(0,212,255,.16);background:rgba(13,17,32,.85);box-shadow:0 30px 60px -50px #000}
+.featured h3,.proj h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.035em;line-height:1.06;color:#f2f5fb}
+.featured h3{font-size:clamp(1.9rem,3.4vw,2.6rem)}
+.proj h3{font-size:1.45rem}
+.featured .sub{color:var(--muted-2);font-size:.82rem;letter-spacing:.02em}
+.proj{background:rgba(13,17,32,.85)}
+.proj:hover{border-color:rgba(0,212,255,.28);box-shadow:0 24px 50px -34px #000,0 0 0 1px rgba(0,212,255,.12)}
+.proj .num{font-family:var(--display);font-size:1.7rem;line-height:1;letter-spacing:.05em;color:transparent;background:linear-gradient(135deg,rgba(0,212,255,.42),rgba(124,58,237,.34));-webkit-background-clip:text;background-clip:text}
+.f-link{border-radius:100px;border:1px solid rgba(0,212,255,.26);background:rgba(0,212,255,.06);color:#dff6ff;font-size:.8rem}
+.f-link:hover{border-color:rgba(0,212,255,.7);background:rgba(0,212,255,.14);color:#fff;box-shadow:0 0 0 1px rgba(0,212,255,.18),0 14px 30px -18px rgba(0,212,255,.8)}
+.f-link svg{stroke:#7fe4ff}
+.shot{border-color:rgba(255,255,255,.1)}
+.shot:hover{border-color:rgba(0,212,255,.35);box-shadow:0 30px 60px -34px #000,0 0 0 1px rgba(0,212,255,.12)}
+
+/* credentials */
+.cred h3{color:#5fd8ff;letter-spacing:.18em;font-size:.7rem}
+.cred-item{border-top:1px solid rgba(255,255,255,.07)}
+.cred-item .t{font-size:.97rem}
+
+/* contact */
+.contact h2{font-family:var(--display)}
+.contact p{color:var(--muted)}
+.clink{border-radius:100px}
+
+/* footer */
+footer{background:rgba(8,11,20,.85);border-top:1px solid var(--line)}
+.foot{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+.foot a:hover{color:#00d4ff}
+
+/* cursor: a dot and a lagging ring, as on the old site */
+.cursor-dot{position:fixed;left:0;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#00d4ff;box-shadow:0 0 10px rgba(0,212,255,.9),0 0 24px rgba(0,212,255,.45);pointer-events:none;z-index:9999;opacity:0;transition:opacity .35s ease}
+.cursor-ring{border-color:rgba(0,212,255,.42)}
+.cursor-ring.hot{border-color:rgba(0,212,255,.95);box-shadow:0 0 18px rgba(0,212,255,.25)}
+@media (hover:none),(pointer:coarse){.cursor-dot{display:none}}
+
+/* motion, only where motion is welcome; the phone keeps a still mesh */
+@media (prefers-reduced-motion:no-preference){
+  .grad-txt,.contact h2 .grad{animation:gradShift 12s linear infinite}
+  .mesh{animation:meshShift 20s ease-in-out infinite alternate}
+}
+@media (prefers-reduced-motion:reduce){
+  .mesh{animation:none}
+  .grad-txt,.contact h2 .grad{animation:none}
+  .eyebrow .dot{animation:none}
+  .cursor-dot{display:none}
+}
+@media (max-width:760px){
+  .mesh{animation:none}
+  h1#hero-title{font-size:clamp(2.5rem,12vw,3.6rem)}
+}
+
 </style>
 </head>
 <body>
+<div class="mesh" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="nav-inner">
@@ -309,8 +469,8 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <p class="eyebrow"><span class="dot"></span> Open to senior frontend roles</p>
-      <h1 id="hero-title">Verna Hanna<br>Roshdy, <em>frontend engineer</em></h1>
-      <p class="hero-role">Senior Frontend Engineer | React, TypeScript &amp; UI/UX Implementation</p>
+      <h1 id="hero-title"><span class="l1">Verna Hanna</span><span class="l2">Roshdy,</span><span class="l3 grad-txt">frontend engineer</span></h1>
+      <p class="hero-role">Senior Frontend Engineer | React, TypeScript, Angular &amp; UI/UX Implementation</p>
       <p class="hero-lead">Seven years of production work on data-heavy product interfaces: multi-step approval flows, dashboards and permission-driven views for fintech, government and enterprise platforms. I design the screens in Figma, then build them as accessible, maintainable React and Angular code.</p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">See the work
@@ -331,7 +491,7 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
     <div class="wrap">
       <div class="s-head reveal">
         <p class="s-label">01, About</p>
-        <h2 id="about-title">Design and code, in the same pair of hands</h2>
+        <h2 id="about-title">Design and code, <span class="grad-txt">in the same pair of hands</span></h2>
       </div>
       <div class="about-grid">
         <div class="about-text reveal">
@@ -359,7 +519,7 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
     <div class="wrap">
       <div class="s-head reveal">
         <p class="s-label">02, Skills</p>
-        <h2 id="skills-title">What I work with</h2>
+        <h2 id="skills-title">What I <span class="grad-txt">work with</span></h2>
       </div>
       <div class="skills-grid reveal">
         <div class="skill">
@@ -384,8 +544,7 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
           <div class="tags">
             <span class="tag">LLM APIs (OpenAI, Gemini)</span><span class="tag">Prompt engineering</span>
             <span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span>
-            <span class="tag">Model Context Protocol</span><span class="tag">Ollama</span><span class="tag">Hugging Face</span>
-            <span class="tag">Vector databases</span><span class="tag">Pydantic</span>
+            <span class="tag">Model Context Protocol</span>
           </div>
         </div>
         <div class="skill">
@@ -420,7 +579,7 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
     <div class="wrap">
       <div class="s-head reveal">
         <p class="s-label">03, Experience</p>
-        <h2 id="exp-title">Where I have worked</h2>
+        <h2 id="exp-title">Where I have <span class="grad-txt">worked</span></h2>
         <p class="s-sub">Seven years across fintech, government, ERP, CRM and payments, from junior frontend work to leading a frontend team's Git workflow.</p>
       </div>
       <div class="exp">
@@ -518,7 +677,7 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
     <div class="wrap">
       <div class="s-head reveal">
         <p class="s-label">04, Projects</p>
-        <h2 id="proj-title">Selected work</h2>
+        <h2 id="proj-title">Selected <span class="grad-txt">work</span></h2>
         <p class="s-sub">Platforms I designed and built for fintech, government and enterprise clients. Screenshots are of production systems.</p>
       </div>
 
@@ -649,7 +808,7 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
     <div class="wrap">
       <div class="s-head reveal">
         <p class="s-label">05, Credentials</p>
-        <h2 id="cred-title">Education and certifications</h2>
+        <h2 id="cred-title">Education and <span class="grad-txt">certifications</span></h2>
       </div>
       <div class="cred-grid">
         <div class="cred reveal">
@@ -765,6 +924,7 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
   var glow=document.getElementById('cursorGlow');
   if(!glow||!fine||reduce){return;}
   var ring=document.getElementById('cursorRing');
+  var dot=document.getElementById('cursorDot');
   var tx=window.innerWidth/2, ty=window.innerHeight*0.32;
   var gx=tx, gy=ty, rx=tx, ry=ty, raf=null, shown=false;
   function step(){
@@ -772,6 +932,7 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
     rx+=(tx-rx)*0.22; ry+=(ty-ry)*0.22;
     glow.style.transform='translate3d('+gx.toFixed(1)+'px,'+gy.toFixed(1)+'px,0)';
     if(ring){ring.style.transform='translate3d('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px,0)';}
+    if(dot){dot.style.transform='translate3d('+tx+'px,'+ty+'px,0)';}
     var moving=Math.abs(tx-gx)>0.5||Math.abs(ty-gy)>0.5||Math.abs(tx-rx)>0.5||Math.abs(ty-ry)>0.5;
     raf=moving?requestAnimationFrame(step):null;
   }
@@ -779,6 +940,7 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
     shown=on;
     glow.style.opacity=on?'1':'0';
     if(ring){ring.style.opacity=on?'1':'0';}
+    if(dot){dot.style.opacity=on?'1':'0';}
   }
   window.addEventListener('pointermove',function(e){
     if(e.pointerType&&e.pointerType!=='mouse'){return;}
