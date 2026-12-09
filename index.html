@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0c11'/><text x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='27' font-weight='600' fill='%236ea8fe' text-anchor='middle'>VH</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -80,6 +80,7 @@ ul{list-style:none}
 .hero::after{top:100px;left:-280px;width:640px;height:640px;background:radial-gradient(circle,rgba(139,124,246,.18),rgba(139,124,246,0) 70%);animation:auraB 28s ease-in-out infinite alternate}
 @keyframes auraA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-80px,70px,0) scale(1.14)}}
 @keyframes auraB{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(100px,-50px,0) scale(.94)}}
+@keyframes gradShift{from{background-position:0% center}to{background-position:260% center}}
 .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:.4rem .85rem;margin-bottom:1.7rem}
 .dot{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.16);animation:dotPulse 2.6s ease-in-out infinite}
 @keyframes dotPulse{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(74,222,128,.16)}50%{opacity:.65;box-shadow:0 0 0 6px rgba(74,222,128,.05)}}
@@ -186,15 +187,22 @@ h2{font-size:clamp(1.6rem,3.4vw,2.15rem);letter-spacing:-.025em;font-weight:600;
 .cred-item .t{font-size:.94rem;font-weight:500}
 .cred-item .m{font-size:.83rem;color:var(--muted-2);margin-top:.2rem}
 
-/* CONTACT */
-.contact{border-top:1px solid var(--line)}
+/* CONTACT: the old site's colour character (cyan, violet, pink) over the same dark base */
+.contact{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.contact::before{content:"";position:absolute;left:50%;top:50%;width:min(920px,125vw);height:min(920px,125vw);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(124,58,237,.20),rgba(0,212,255,.07) 48%,transparent 72%)}
+.contact::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,212,255,.6),rgba(124,58,237,.6),rgba(244,114,182,.5),transparent);opacity:.6}
+.contact .wrap{position:relative;z-index:1}
 .contact-inner{text-align:center;max-width:640px;margin:0 auto}
-.contact h2{font-size:clamp(1.8rem,4.2vw,2.6rem)}
+.contact .s-label{color:#5fd8ff}
+.contact h2{font-family:'Bebas Neue',Inter,sans-serif;font-weight:400;font-size:clamp(2.9rem,7.4vw,5.1rem);line-height:.94;letter-spacing:.005em;text-transform:uppercase;color:#f4f7ff}
+.contact h2 .grad{display:block;background:linear-gradient(96deg,#7c3aed,#c026d3 26%,#f472b6 48%,#6ea8fe 72%,#7c3aed);background-size:260% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 34px rgba(124,58,237,.28))}
+@media (prefers-reduced-motion:no-preference){.contact h2 .grad{animation:gradShift 12s linear infinite}}
 .contact p{color:var(--muted);margin-top:.9rem}
 .contact-links{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:2rem}
-.clink{display:inline-flex;align-items:center;gap:.5rem;font-size:.87rem;border:1px solid var(--line-strong);border-radius:10px;padding:.6rem 1rem;color:var(--text);transition:border-color .18s,background .18s}
-.clink:hover{border-color:var(--accent);background:var(--accent-soft)}
-.clink svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
+.clink{display:inline-flex;align-items:center;gap:.5rem;font-size:.87rem;border:1px solid rgba(0,212,255,.24);border-radius:10px;padding:.6rem 1rem;color:var(--text);background:linear-gradient(180deg,rgba(0,212,255,.055),rgba(124,58,237,.05));transition:border-color .18s,background .18s,box-shadow .18s}
+.clink:hover{border-color:rgba(0,212,255,.65);background:rgba(0,212,255,.10);box-shadow:0 0 0 1px rgba(0,212,255,.16),0 16px 34px -20px rgba(0,212,255,.85)}
+.clink svg{width:15px;height:15px;stroke:#6fdcff;fill:none;stroke-width:1.7;transition:stroke .18s}
+.clink:hover svg{stroke:#a5ecff}
 
 /* FOOTER */
 footer{border-top:1px solid var(--line);padding:1.8rem 0}
@@ -209,6 +217,12 @@ footer{border-top:1px solid var(--line);padding:1.8rem 0}
 .proj{transition:border-color .2s,transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s}
 .proj:hover{transform:translateY(-4px);box-shadow:0 26px 44px -30px rgba(0,0,0,.95)}
 .nav{transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+/* CURSOR GLOW: follows the pointer, behind the content, pointer devices only */
+.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .45s ease;background:radial-gradient(circle,rgba(0,212,255,.12) 0%,rgba(124,58,237,.11) 26%,rgba(244,114,182,.06) 50%,rgba(124,58,237,.025) 70%,transparent 100%);will-change:transform}
+.cursor-ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgba(150,205,255,.6);pointer-events:none;z-index:9998;opacity:0;transition:opacity .4s ease,border-color .2s ease;will-change:transform}
+.cursor-ring.hot{border-color:rgba(0,212,255,.95)}
+@media (hover:none),(pointer:coarse){.cursor-glow,.cursor-ring{display:none}}
+@media (prefers-reduced-motion:reduce){.cursor-glow,.cursor-ring{display:none}}
 .nav.scrolled{background:rgba(10,12,17,.95);border-bottom-color:rgba(255,255,255,.1);box-shadow:0 14px 34px -28px #000}
 .nav-links a{position:relative}
 .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--accent);transition:right .25s ease}
@@ -218,6 +232,7 @@ footer{border-top:1px solid var(--line);padding:1.8rem 0}
   .shot:hover,.proj:hover,.btn:hover,.f-link:hover,.clink:hover{transform:none;box-shadow:none}
   .nav-links a::after{transition:none}
   .hero::before,.hero::after,.dot{animation:none}
+  .contact h2 .grad{animation:none}
   h1 em,.stat-n{filter:none}
 }
 
@@ -255,6 +270,8 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="nav-inner">
@@ -669,7 +686,7 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
     <div class="wrap">
       <div class="contact-inner reveal">
         <p class="s-label">06, Contact</p>
-        <h2 id="contact-title">Let's talk about your frontend team</h2>
+        <h2 id="contact-title">Let's talk about <span class="grad">your frontend team</span></h2>
         <p>I am looking for a senior frontend role, or a frontend role where UI/UX design is part of the job. Based in Cairo, open to remote or hybrid.</p>
         <div class="contact-links">
           <a class="clink" href="mailto:verna.hanna.fee@gmail.com">
@@ -739,6 +756,44 @@ html.js .proj-grid .proj:nth-child(3n){transition-delay:.04s}
     });
   },{rootMargin:'0px 0px -8% 0px',threshold:.08});
   items.forEach(function(el){io.observe(el);});
+})();
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var glow=document.getElementById('cursorGlow');
+  if(!glow||!fine||reduce){return;}
+  var ring=document.getElementById('cursorRing');
+  var tx=window.innerWidth/2, ty=window.innerHeight*0.32;
+  var gx=tx, gy=ty, rx=tx, ry=ty, raf=null, shown=false;
+  function step(){
+    gx+=(tx-gx)*0.10; gy+=(ty-gy)*0.10;
+    rx+=(tx-rx)*0.22; ry+=(ty-ry)*0.22;
+    glow.style.transform='translate3d('+gx.toFixed(1)+'px,'+gy.toFixed(1)+'px,0)';
+    if(ring){ring.style.transform='translate3d('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px,0)';}
+    var moving=Math.abs(tx-gx)>0.5||Math.abs(ty-gy)>0.5||Math.abs(tx-rx)>0.5||Math.abs(ty-ry)>0.5;
+    raf=moving?requestAnimationFrame(step):null;
+  }
+  function show(on){
+    shown=on;
+    glow.style.opacity=on?'1':'0';
+    if(ring){ring.style.opacity=on?'1':'0';}
+  }
+  window.addEventListener('pointermove',function(e){
+    if(e.pointerType&&e.pointerType!=='mouse'){return;}
+    tx=e.clientX; ty=e.clientY;
+    if(!shown){show(true);}
+    if(!raf){raf=requestAnimationFrame(step);}
+  },{passive:true});
+  if(ring){
+    document.addEventListener('pointerover',function(e){
+      var t=e.target;
+      ring.classList.toggle('hot',!!(t&&t.closest&&t.closest('a,button')));
+    },{passive:true});
+  }
+  document.addEventListener('pointerleave',function(){show(false);});
+  window.addEventListener('blur',function(){show(false);});
 })();
 </script>
 </body>
